@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giełda dla Każdego - Symulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Giełda AI">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2422/2422796.png">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <h1>Giełda<span class="accent">AI</span></h1>
+            </div>
+            <div class="user-stats">
+                <div class="stat-item">
+                    <span class="label">Pay:</span>
+                    <button onclick="topUpBalance()" class="btn-topup">+</button>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Saldo:</span>
+                    <span id="user-balance" class="value">100.00 PLN</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Wartość portfela:</span>
+                    <span id="portfolio-value" class="value">0.00 PLN</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Opcje:</span>
+                    <button onclick="resetGame()" class="btn-reset">Reset</button>
+                </div>
+            </div>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" data-view="market">Rynek</button>
+            <button class="nav-btn" data-view="portfolio">Twój Portfel</button>
+            <button class="nav-btn" data-view="history">Historia</button>
+            <button class="nav-btn" data-view="advisor">Doradca</button>
+        </nav>
+
+        <main id="main-content">
+            <!-- Widok Rynku -->
+            <section id="market-view" class="view">
+                <div class="view-header">
+                    <h2>Aktualne Ceny</h2>
+                    <div class="filters">
+                        <button class="filter-btn active" data-filter="all"
+                            onclick="setFilter('all')">Wszystkie</button>
+                        <button class="filter-btn" data-filter="stock" onclick="setFilter('stock')">Akcje</button>
+                        <button class="filter-btn" data-filter="crypto" onclick="setFilter('crypto')">Krypto</button>
+                    </div>
+                </div>
+                <div class="stock-list" id="stock-list">
+                    <!-- Akcje będą ładowane dynamicznie przez JS -->
+                </div>
+            </section>
+
+            <!-- Widok Portfela -->
+            <section id="portfolio-view" class="view hidden">
+                <h2>Twój Portfel</h2>
+                <div class="stock-list" id="portfolio-list">
+                    <!-- Akcje będą ładowane dynamicznie -->
+                </div>
+            </section>
+
+            <!-- Widok Historii -->
+            <section id="history-view" class="view hidden">
+                <h2>Historia Transakcji</h2>
+                <div id="history-list" class="history-list">
+                    <!-- Historia będzie ładowana tutaj -->
+                </div>
+            </section>
+
+            <!-- Widok Doradcy -->
+            <section id="advisor-view" class="view hidden">
+                <h2>Twój Doradca Giełdowy</h2>
+                <div class="advisor-card">
+                    <div class="advisor-icon">🤖</div>
+                    <div class="advisor-message" id="advisor-msg">
+                        Witaj! Jestem Twoim osobistym doradcą. Masz 100 zł na start. To świetna kwota, by zacząć naukę.
+                        Spójrz na Apple lub KGHM – to dobre firmy na początek.
+                    </div>
+                </div>
+                <div class="advice-list" id="advice-list">
+                    <!-- Wskazówki będą dodawane tutaj -->
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Symulator Giełdy - Edukacja Finansowa</p>
+        </footer>
+    </div>
+
+    <!-- Modale transakcyjne -->
+    <div id="trade-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="modal-title">Kupno Akcji</h3>
+
+            <!-- Kontener na Wykres Cenowy -->
+            <div class="chart-container"
+                style="height: 180px; margin: 15px 0; background: rgba(0,0,0,0.2); border-radius: 10px; padding: 10px;">
+                <canvas id="stockChart"></canvas>
+            </div>
+
+            <div id="modal-stock-info"></div>
+            <div class="input-group">
+                <label for="stock-qty">Ilość:</label>
+                <input type="number" id="stock-qty" min="1" value="1">
+            </div>
+            <div class="total-cost">Zapłacisz: <span id="purchase-total">0.00 PLN</span></div>
+            <div class="modal-actions">
+                <button id="confirm-trade" class="btn-primary">Potwierdź</button>
+                <button id="close-modal" class="btn-secondary">Anuluj</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

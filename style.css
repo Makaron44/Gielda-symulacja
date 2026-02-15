@@ -1,0 +1,515 @@
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg-dark: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --success: #10b981;
+    --danger: #ef4444;
+    --accent: #fbbf24;
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+    background-image: radial-gradient(circle at top right, #1e293b, #0f172a);
+    min-height: 100vh;
+}
+
+.app-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.accent {
+    color: var(--accent);
+}
+
+.user-stats {
+    display: flex;
+    gap: 20px;
+}
+
+.stat-item {
+    background: var(--card-bg);
+    padding: 8px 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+}
+
+.stat-item .label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-right: 8px;
+}
+
+.stat-item .value {
+    font-weight: 600;
+    color: var(--success);
+}
+
+.btn-topup {
+    background: var(--primary);
+    border: none;
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.2rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.btn-topup:hover {
+    background: var(--primary-hover);
+}
+
+.btn-reset {
+    background: transparent;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-reset:hover {
+    background: var(--danger);
+    color: white;
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.nav-btn {
+    flex: 1;
+    padding: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.view-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+}
+
+.filter-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.history-item {
+    background: var(--card-bg);
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.history-main {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.history-main .date {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.history-main .type {
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+.history-main .name {
+    font-weight: 600;
+}
+
+.history-details {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+}
+
+.history-details .total {
+    font-weight: 700;
+}
+
+.view {
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* Stock List styles */
+.stock-list {
+    display: grid;
+    gap: 15px;
+}
+
+.stock-item {
+    background: var(--card-bg);
+    padding: 15px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+.stock-item:hover {
+    transform: scale(1.01);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.stock-item.owned {
+    border-color: var(--primary);
+    background: linear-gradient(to right, rgba(37, 99, 235, 0.1), var(--card-bg));
+}
+
+.owned-badge {
+    font-size: 0.65rem;
+    background: var(--primary);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.stock-info .name {
+    font-weight: 600;
+    display: block;
+}
+
+.stock-info .symbol {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.stock-price {
+    text-align: right;
+}
+
+.price-value {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.price-change {
+    font-size: 0.8rem;
+}
+
+.price-change.up {
+    color: var(--success);
+}
+
+.price-change.down {
+    color: var(--danger);
+}
+
+.btn-trade {
+    padding: 8px 20px;
+    background: var(--primary);
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: 15px;
+}
+
+/* Advisor styles */
+.advisor-card {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    padding: 20px;
+    border-radius: 20px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    border: 1px solid var(--primary);
+    margin-bottom: 20px;
+}
+
+.advisor-icon {
+    font-size: 2.5rem;
+}
+
+/* Footer */
+footer {
+    margin-top: 50px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    padding-bottom: 20px;
+}
+
+/* Modal styles */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: var(--bg-dark);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    width: 90%;
+    max-width: 400px;
+}
+
+.input-group {
+    margin: 20px 0;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    background: #1e293b;
+    border: 1px solid var(--border);
+    color: white;
+    margin-top: 5px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-primary {
+    flex: 1;
+    padding: 12px;
+    background: var(--primary);
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    flex: 1;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Flash Animations */
+@keyframes flashUp {
+    0% {
+        background-color: rgba(16, 185, 129, 0.4);
+    }
+
+    100% {
+        background-color: var(--card-bg);
+    }
+}
+
+@keyframes flashDown {
+    0% {
+        background-color: rgba(239, 68, 68, 0.4);
+    }
+
+    100% {
+        background-color: var(--card-bg);
+    }
+}
+
+.flash-up {
+    animation: flashUp 0.8s ease-out;
+}
+
+.flash-down {
+    animation: flashDown 0.8s ease-out;
+}
+
+/* Responsiveness - Mobile Styles */
+@media screen and (max-width: 600px) {
+    .app-container {
+        padding: 10px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .user-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        width: 100%;
+    }
+
+    .stat-item {
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .stat-item .label {
+        margin-right: 0;
+        margin-bottom: 4px;
+        font-size: 0.7rem;
+    }
+
+    .stat-item .value {
+        font-size: 0.9rem;
+    }
+
+    .nav-btn {
+        padding: 10px 5px;
+        font-size: 0.85rem;
+    }
+
+    .stock-item {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .stock-info .name {
+        font-size: 0.9rem;
+    }
+
+    .owned-badge {
+        display: block;
+        margin-left: 0;
+        margin-top: 4px;
+        width: fit-content;
+    }
+
+    .price-value {
+        font-size: 1rem;
+    }
+
+    .btn-trade {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+        margin-left: 8px;
+    }
+
+    .advisor-card {
+        padding: 15px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .advisor-icon {
+        font-size: 2rem;
+    }
+
+    .modal-content {
+        padding: 20px;
+    }
+}
